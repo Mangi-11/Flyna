@@ -17,6 +17,8 @@ internal class SystemServerHookInstaller(
     }
 
     fun install(classLoader: ClassLoader) {
+        val docked = DockedWindowHookInstaller(module, configuration, environment)
+        docked.install(classLoader)
         OutsideTapCloseHookInstaller(module, configuration, environment).install(classLoader)
         HandleSwipeUpHookInstaller(module, configuration, environment).install(classLoader)
         try {
@@ -32,6 +34,7 @@ internal class SystemServerHookInstaller(
                     val result = chain.proceed()
                     val controller = chain.thisObject
                     if (controller != null && bound.compareAndSet(false, true)) {
+                        docked.bind(controller)
                         ColorOsFreeformCoordinator(
                             controller = controller,
                             classLoader = classLoader,

@@ -53,6 +53,8 @@ class ModuleSettingsSnapshotTest {
         assertEquals(12, snapshot.cornerArcWidthDp)
         assertEquals(OutsideTapCloseMode.SingleTap, snapshot.outsideTapCloseMode)
         assertTrue(snapshot.handleSwipeUpToMiniEnabled)
+        assertFalse(snapshot.keepDockedResumed)
+        assertFalse(snapshot.keepDockedWhenLocked)
         assertTrue(snapshot.pauseInLandscape)
         assertTrue(snapshot.pauseInGameMode)
     }
@@ -104,12 +106,16 @@ class ModuleSettingsSnapshotTest {
         ModuleSettingsSnapshot(
             outsideTapCloseMode = OutsideTapCloseMode.DoubleTap,
             handleSwipeUpToMiniEnabled = false,
+            keepDockedResumed = true,
+            keepDockedWhenLocked = true,
         ).writeTo(preferences.edit()).commit()
 
         val restored = ModuleSettingsSnapshot.readFrom(preferences)
 
         assertEquals(OutsideTapCloseMode.DoubleTap, restored.outsideTapCloseMode)
         assertFalse(restored.handleSwipeUpToMiniEnabled)
+        assertTrue(restored.keepDockedResumed)
+        assertTrue(restored.keepDockedWhenLocked)
     }
 
     @Test

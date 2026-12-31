@@ -63,6 +63,12 @@ internal class FlynaViewModel(private val container: AppContainer) : ViewModel()
     fun setHandleSwipeUpToMiniEnabled(enabled: Boolean) =
         frameworkRepository.setHandleSwipeUpToMiniEnabled(enabled)
 
+    fun setKeepDockedResumed(enabled: Boolean) =
+        frameworkRepository.setKeepDockedResumed(enabled)
+
+    fun setKeepDockedWhenLocked(enabled: Boolean) =
+        frameworkRepository.setKeepDockedWhenLocked(enabled)
+
     fun setPauseInLandscape(enabled: Boolean) = frameworkRepository.setPauseInLandscape(enabled)
 
     fun setPauseInGameMode(enabled: Boolean) = frameworkRepository.setPauseInGameMode(enabled)

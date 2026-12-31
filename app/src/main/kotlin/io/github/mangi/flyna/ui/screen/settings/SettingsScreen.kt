@@ -78,6 +78,8 @@ internal fun SettingsScreen(
     onCornerArcWidthChange: (Int) -> Unit,
     onOutsideTapCloseModeChange: (OutsideTapCloseMode) -> Unit,
     onHandleSwipeUpToMiniEnabledChange: (Boolean) -> Unit,
+    onKeepDockedResumedChange: (Boolean) -> Unit,
+    onKeepDockedWhenLockedChange: (Boolean) -> Unit,
     onPauseInLandscapeChange: (Boolean) -> Unit,
     onPauseInGameModeChange: (Boolean) -> Unit,
     onNavigateTheme: () -> Unit,
@@ -232,6 +234,27 @@ internal fun SettingsScreen(
                             title = stringResource(R.string.handle_swipe_up_to_mini_title),
                             enabled = featuresEnabled,
                             startAction = { SettingIcon(MiuixIcons.Glass.SmallWindowFold, featuresEnabled) },
+                        )
+                    },
+                    CardItem("keepDockedResumed") {
+                        SwitchPreference(
+                            checked = state.settings.keepDockedResumed,
+                            onCheckedChange = onKeepDockedResumedChange,
+                            title = stringResource(R.string.keep_docked_resumed_title),
+                            summary = stringResource(R.string.keep_docked_resumed_summary),
+                            enabled = featuresEnabled,
+                            startAction = { SettingIcon(MiuixIcons.Glass.IcSmallWindow, featuresEnabled) },
+                        )
+                    },
+                    CardItem("keepDockedWhenLocked") {
+                        val available = featuresEnabled && state.settings.keepDockedResumed
+                        SwitchPreference(
+                            checked = state.settings.keepDockedResumed && state.settings.keepDockedWhenLocked,
+                            onCheckedChange = onKeepDockedWhenLockedChange,
+                            title = stringResource(R.string.keep_docked_locked_title),
+                            summary = stringResource(R.string.keep_docked_locked_summary),
+                            enabled = available,
+                            startAction = { SettingIcon(MiuixIcons.Glass.SmallWindowFold, available) },
                         )
                     },
                     CardItem("pauseLandscape") {

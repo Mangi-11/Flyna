@@ -112,6 +112,8 @@ class MainActivity : ComponentActivity() {
                     onCornerArcWidthChange = viewModel::setCornerArcWidthDp,
                     onOutsideTapCloseModeChange = viewModel::setOutsideTapCloseMode,
                     onHandleSwipeUpToMiniEnabledChange = viewModel::setHandleSwipeUpToMiniEnabled,
+                    onKeepDockedResumedChange = viewModel::setKeepDockedResumed,
+                    onKeepDockedWhenLockedChange = viewModel::setKeepDockedWhenLocked,
                     onPauseInLandscapeChange = viewModel::setPauseInLandscape,
                     onPauseInGameModeChange = viewModel::setPauseInGameMode,
                     onRequestScopes = viewModel::requestMissingScopes,

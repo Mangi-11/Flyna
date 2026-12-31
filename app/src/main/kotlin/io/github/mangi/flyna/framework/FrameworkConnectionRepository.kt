@@ -76,6 +76,12 @@ internal class FrameworkConnectionRepository(private val context: Context) {
     fun setHandleSwipeUpToMiniEnabled(enabled: Boolean) =
         updateSettings { it.copy(handleSwipeUpToMiniEnabled = enabled) }
 
+    fun setKeepDockedResumed(enabled: Boolean) =
+        updateSettings { it.copy(keepDockedResumed = enabled, keepDockedWhenLocked = enabled && it.keepDockedWhenLocked) }
+
+    fun setKeepDockedWhenLocked(enabled: Boolean) =
+        updateSettings { it.copy(keepDockedWhenLocked = it.keepDockedResumed && enabled) }
+
     fun setPauseInLandscape(enabled: Boolean) =
         updateSettings { it.copy(pauseInLandscape = enabled) }
 
