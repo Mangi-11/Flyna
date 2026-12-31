@@ -82,6 +82,10 @@
     <string name="outside_tap_mode_disabled_short">关闭</string>
     <string name="outside_tap_mode_single_short">单击</string>
     <string name="outside_tap_mode_double_short">双击</string>
+    <string name="keep_docked_resumed_title">小窗贴边后继续前台运行</string>
+    <string name="keep_docked_resumed_summary">下次贴边时生效，可能增加耗电</string>
+    <string name="keep_docked_locked_title">锁屏后继续前台运行</string>
+    <string name="keep_docked_locked_summary">仅限贴边小窗，可从锁屏通知停止本次运行</string>
     <string name="handle_swipe_up_to_mini_title">上滑横条切换迷你窗</string>
     <string name="pause_in_landscape_title">横屏时暂停</string>
     <string name="pause_in_game_mode_title">游戏模式时暂停</string>

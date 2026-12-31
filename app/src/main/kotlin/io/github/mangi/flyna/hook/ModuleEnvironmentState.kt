@@ -121,6 +121,8 @@ internal class ModuleEnvironmentState(
         keyguard = null
     }
 
+    val isScreenLocked: Boolean get() = keyguardLocked
+
     fun isModuleAllowed(): Boolean {
         val settings = configuration.snapshot
         return monitoring && displayAvailable && configuration.isAvailable && settings.enabled &&

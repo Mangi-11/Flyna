@@ -38,6 +38,8 @@ class SettingsBackupCodecTest {
             ),
             outsideTapCloseMode = OutsideTapCloseMode.DoubleTap,
             handleSwipeUpToMiniEnabled = false,
+            keepDockedResumed = true,
+            keepDockedWhenLocked = true,
             pauseInLandscape = true,
             pauseInGameMode = false,
         )
@@ -79,6 +81,8 @@ class SettingsBackupCodecTest {
         assertEquals(ThemeAccentColor.Default, decoded.themeConfig.accentColor)
 
         val module = assertNotNullAndReturn(decoded.moduleSettings)
+        assertEquals(false, module.keepDockedResumed)
+        assertEquals(false, module.keepDockedWhenLocked)
         assertTrue(module.leftCornerEnabled)
         assertTrue(module.rightCornerEnabled)
         assertEquals(ModulePreferences.MAX_CORNER_ARC_LENGTH_DP, module.cornerArcLengthDp)

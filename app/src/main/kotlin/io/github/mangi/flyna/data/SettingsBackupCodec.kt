@@ -40,6 +40,8 @@ internal data class FlynaBackupPayload(
         val pinnedTargets: String = "",
         val outsideTapCloseMode: Int = ModulePreferences.DEFAULT_OUTSIDE_TAP_CLOSE_MODE.storedValue,
         val handleSwipeUpToMiniEnabled: Boolean = ModulePreferences.DEFAULT_HANDLE_SWIPE_UP_TO_MINI_ENABLED,
+        val keepDockedResumed: Boolean = ModulePreferences.DEFAULT_KEEP_DOCKED_RESUMED,
+        val keepDockedWhenLocked: Boolean = ModulePreferences.DEFAULT_KEEP_DOCKED_WHEN_LOCKED,
         val pauseInLandscape: Boolean = ModulePreferences.DEFAULT_PAUSE_IN_LANDSCAPE,
         val pauseInGameMode: Boolean = ModulePreferences.DEFAULT_PAUSE_IN_GAME_MODE,
     )
@@ -90,6 +92,8 @@ internal object SettingsBackupCodec {
                     },
                     outsideTapCloseMode = settings.outsideTapCloseMode.storedValue,
                     handleSwipeUpToMiniEnabled = settings.handleSwipeUpToMiniEnabled,
+                    keepDockedResumed = settings.keepDockedResumed,
+                    keepDockedWhenLocked = settings.keepDockedWhenLocked,
                     pauseInLandscape = settings.pauseInLandscape,
                     pauseInGameMode = settings.pauseInGameMode,
                 )
@@ -131,6 +135,8 @@ internal object SettingsBackupCodec {
                 pinnedTargets = targets,
                 outsideTapCloseMode = OutsideTapCloseMode.fromStoredValue(m.outsideTapCloseMode),
                 handleSwipeUpToMiniEnabled = m.handleSwipeUpToMiniEnabled,
+                keepDockedResumed = m.keepDockedResumed,
+                keepDockedWhenLocked = m.keepDockedWhenLocked,
                 pauseInLandscape = m.pauseInLandscape,
                 pauseInGameMode = m.pauseInGameMode,
             )

@@ -14,6 +14,8 @@ internal data class ModuleSettingsSnapshot(
         ModulePreferences.DEFAULT_OUTSIDE_TAP_CLOSE_MODE,
     val handleSwipeUpToMiniEnabled: Boolean =
         ModulePreferences.DEFAULT_HANDLE_SWIPE_UP_TO_MINI_ENABLED,
+    val keepDockedResumed: Boolean = ModulePreferences.DEFAULT_KEEP_DOCKED_RESUMED,
+    val keepDockedWhenLocked: Boolean = ModulePreferences.DEFAULT_KEEP_DOCKED_WHEN_LOCKED,
     val pauseInLandscape: Boolean = ModulePreferences.DEFAULT_PAUSE_IN_LANDSCAPE,
     val pauseInGameMode: Boolean = ModulePreferences.DEFAULT_PAUSE_IN_GAME_MODE,
 ) {
@@ -25,6 +27,8 @@ internal data class ModuleSettingsSnapshot(
             .putBoolean(ModulePreferences.KEY_MODULE_ENABLED, enabled)
             .putBoolean(ModulePreferences.KEY_LEFT_CORNER_ENABLED, leftCornerEnabled)
             .putBoolean(ModulePreferences.KEY_RIGHT_CORNER_ENABLED, rightCornerEnabled)
+            .putBoolean(ModulePreferences.KEY_KEEP_DOCKED_RESUMED, keepDockedResumed)
+            .putBoolean(ModulePreferences.KEY_KEEP_DOCKED_WHEN_LOCKED, keepDockedWhenLocked)
             .putBoolean(ModulePreferences.KEY_PAUSE_IN_LANDSCAPE, pauseInLandscape)
             .putBoolean(ModulePreferences.KEY_PAUSE_IN_GAME_MODE, pauseInGameMode)
             .putInt(
@@ -111,6 +115,14 @@ internal data class ModuleSettingsSnapshot(
                 pinnedTargets = pins,
                 outsideTapCloseMode = outsideTapCloseMode,
                 handleSwipeUpToMiniEnabled = handleSwipeUpToMiniEnabled,
+                keepDockedResumed = preferences.getBoolean(
+                    ModulePreferences.KEY_KEEP_DOCKED_RESUMED,
+                    ModulePreferences.DEFAULT_KEEP_DOCKED_RESUMED,
+                ),
+                keepDockedWhenLocked = preferences.getBoolean(
+                    ModulePreferences.KEY_KEEP_DOCKED_WHEN_LOCKED,
+                    ModulePreferences.DEFAULT_KEEP_DOCKED_WHEN_LOCKED,
+                ),
                 pauseInLandscape = preferences.getBoolean(
                     ModulePreferences.KEY_PAUSE_IN_LANDSCAPE,
                     ModulePreferences.DEFAULT_PAUSE_IN_LANDSCAPE,
